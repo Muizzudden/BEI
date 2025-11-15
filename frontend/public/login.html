@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEI Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="background-3d"></div>
+  <div class="login-container">
+    <h1>BEI Digital Safety</h1>
+    <form id="login-form">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+    <div class="actions">
+      <button class="btn-register" onclick="window.location.href='register.html'">Register</button>
+      <button class="btn-visitor">Visitor Entry Request</button>
+    </div>
+    <div id="error-message" class="error-message"></div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html> 

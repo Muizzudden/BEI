@@ -1,0 +1,226 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #e3f2fd 0%, #e0f7fa 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dashboard-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('estate-bg.jpg') center/cover no-repeat;
+  filter: blur(6px) brightness(1.1) saturate(1.1) opacity(0.18);
+  z-index: 0;
+  animation: floatBG 20s infinite linear alternate;
+}
+
+@keyframes floatBG {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.05) translateY(-10px); }
+}
+
+.dashboard-container {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #bbdefb;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(25,118,210,0.10), 0 1.5px 8px 0 #90caf9;
+  padding: 2rem 2.5rem;
+}
+
+/* Navigation Header */
+.nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e3f2fd;
+}
+
+.nav-left h2 {
+  color: #1976d2;
+  margin: 0 0 0.5rem 0;
+}
+
+.nav-left #user-info {
+  color: #0d47a1;
+  font-size: 0.9rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-link {
+  color: #1976d2;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link:hover {
+  background: #e3f2fd;
+}
+
+.logout-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logout-btn:hover {
+  background: #d32f2f;
+}
+
+.orders-section, .products-section, .chat-section, .history-section {
+  background: #e3f2fd;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 1.5px 8px 0 #90caf9;
+}
+
+.orders-section h3, .products-section h3, .chat-section h3, .history-section h3 {
+  color: #1976d2;
+  margin-bottom: 0.7rem;
+  font-size: 1.1rem;
+}
+
+.order-list, .product-list, .history-list {
+  list-style: none;
+  padding: 0;
+  color: #0d47a1;
+  font-size: 0.98rem;
+}
+
+.order-list li, .product-list li, .history-list li {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-action, .btn-edit, .btn-add {
+  background: #1976d2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-action:hover, .btn-edit:hover, .btn-add:hover {
+  background: #00bcd4;
+  color: #ffffff;
+}
+
+.product-list input[type='number'] {
+  width: 70px;
+  padding: 0.3rem;
+  border-radius: 6px;
+  border: none;
+  background: #bbdefb;
+  color: #0d47a1;
+  margin: 0 0.3rem;
+}
+
+.currency {
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.btn-add {
+  margin-top: 0.7rem;
+  width: 100%;
+}
+
+.chat-section {
+  margin-bottom: 1.5rem;
+}
+
+.chat-box {
+  background: #bbdefb;
+  border-radius: 8px;
+  min-height: 60px;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem;
+  color: #0d47a1;
+}
+
+.message.resident { 
+  color: #1976d2; 
+}
+
+.message.self { 
+  color: #0d47a1; 
+  text-align: right; 
+}
+
+.chat-input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: none;
+  background: #e3f2fd;
+  color: #0d47a1;
+  margin-bottom: 0.2rem;
+}
+
+.status.completed {
+  color: #1976d2;
+  font-weight: bold;
+}
+
+/* Chat Send Button */
+.chat-send-btn {
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: background 0.2s;
+}
+
+.chat-send-btn:hover {
+  background: #c9e4e8;
+}
+
+/* System Message */
+.message.system {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+  .dashboard-container {
+    padding: 1rem 0.5rem;
+  }
+} 

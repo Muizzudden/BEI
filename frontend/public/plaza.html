@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plaza Dashboard - BEI Digital Safety</title>
+  <link rel="stylesheet" href="plaza.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-bg"></div>
+  <div class="dashboard-container">
+    <!-- Navigation Header -->
+    <nav class="nav-header">
+      <div class="nav-left">
+        <h2>Plaza Dashboard</h2>
+        <span id="user-info">Welcome, <span id="user-name">Plaza Shop</span></span>
+      </div>
+      <div class="nav-right">
+        <a href="resident.html" class="nav-link"><i class="fas fa-home"></i> Resident</a>
+        <a href="security.html" class="nav-link"><i class="fas fa-shield-alt"></i> Security</a>
+        <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </nav>
+
+    <!-- Orders Section -->
+    <div class="orders-section">
+      <h3><i class="fas fa-shopping-cart"></i> Recent Orders</h3>
+      <ul id="order-list" class="order-list">
+        <li>No orders yet</li>
+      </ul>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat-section">
+      <h3><i class="fas fa-comments"></i> Customer Service Chat</h3>
+      <div class="chat-box" id="chat-box">
+        <div class="message system">Welcome to Plaza customer service!</div>
+      </div>
+      <input type="text" class="chat-input" id="chat-input" placeholder="Type your message...">
+      <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- Products Section -->
+    <div class="products-section">
+      <h3><i class="fas fa-store"></i> Manage Products</h3>
+      <button class="add-product-btn" onclick="addNewProduct()">
+        <i class="fas fa-plus"></i> Add New Product
+      </button>
+      <ul id="product-list" class="product-list">
+        <li>
+          <span>Food Item 1</span>
+          <input type="number" value="1500" min="0" step="100">
+          <span class="currency">₦</span>
+          <button class="btn-edit" onclick="updatePrice('food1', this)">Update</button>
+        </li>
+        <li>
+          <span>Food Item 2</span>
+          <input type="number" value="2000" min="0" step="100">
+          <span class="currency">₦</span>
+          <button class="btn-edit" onclick="updatePrice('food2', this)">Update</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    // Disable authentication check for viewing
+    console.log('Plaza Dashboard loaded - Authentication bypassed for viewing');
+    
+    // Mock functions to prevent errors
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (message) {
+        alert(`Message would be sent: ${message} (backend not connected)`);
+        input.value = '';
+      }
+    }
+    
+    function updatePrice(productType, button) {
+      const li = button.parentElement;
+      const input = li.querySelector('input[type="number"]');
+      const newPrice = input.value;
+      alert(`Price updated for ${productType} to ${newPrice} (backend not connected)`);
+    }
+    
+    function addNewProduct() {
+      const productName = prompt('Enter product name:');
+      if (productName) {
+        const productPrice = prompt('Enter product price:');
+        if (productPrice) {
+          alert(`Product ${productName} would be added with price ${productPrice} (backend not connected)`);
+        }
+      }
+    }
+    
+    // Handle Enter key in chat
+    document.addEventListener('DOMContentLoaded', function() {
+      const chatInput = document.getElementById('chat-input');
+      const logoutBtn = document.getElementById('logout-btn');
+      
+      chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+      
+      logoutBtn.addEventListener('click', function() {
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html> 

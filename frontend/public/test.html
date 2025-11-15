@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEI System Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .test-button {
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .test-button:hover {
+      background: #1565c0;
+    }
+    .result {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    .info { background: #d1ecf1; color: #0c5460; }
+  </style>
+</head>
+<body>
+  <h1>BEI System Test Page</h1>
+  
+  <div class="test-section">
+    <h2>Backend Connection Tests</h2>
+    <button class="test-button" onclick="testBackendHealth()">Test Backend Health</button>
+    <button class="test-button" onclick="testDatabaseConnection()">Test Database Connection</button>
+    <button class="test-button" onclick="testCORS()">Test CORS</button>
+    <div id="backend-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>API Endpoint Tests</h2>
+    <button class="test-button" onclick="testAuthEndpoints()">Test Auth Endpoints</button>
+    <button class="test-button" onclick="testAlarmEndpoints()">Test Alarm Endpoints</button>
+    <div id="api-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Socket.io Tests</h2>
+    <button class="test-button" onclick="testSocketConnection()">Test Socket Connection</button>
+    <button class="test-button" onclick="testSocketEvents()">Test Socket Events</button>
+    <div id="socket-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>URL Configuration</h2>
+    <div class="result info">
+      <strong>Current URLs:</strong>
+      - Backend: <span id="backend-url">Detecting...</span>
+      - Frontend: <span id="frontend-url">Detecting...</span>
+      - API Base: <span id="api-base">Detecting...</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    // Detect current URLs
+    function detectUrls() {
+      document.getElementById('backend-url').textContent = window.location.origin;
+      document.getElementById('frontend-url').textContent = window.location.href;
+      document.getElementById('api-base').textContent = window.location.origin + '/api';
+    }
+
+    // Test backend health
+    async function testBackendHealth() {
+      const results = document.getElementById('backend-results');
+      results.innerHTML = '<div class="result info">Testing backend health...</div>';
+      
+      try {
+        const response = await fetch('/api/health');
+        const data = await response.json();
+        results.innerHTML = `<div class="result success">✅ Backend Health Test: ${JSON.stringify(data, null, 2)}</div>`;
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ Backend Health Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Test database connection
+    async function testDatabaseConnection() {
+      const results = document.getElementById('backend-results');
+      results.innerHTML = '<div class="result info">Testing database connection...</div>';
+      
+      try {
+        const response = await fetch('/api/test');
+        const data = await response.json();
+        results.innerHTML = `<div class="result success">✅ Database Test: ${JSON.stringify(data, null, 2)}</div>`;
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ Database Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Test CORS
+    async function testCORS() {
+      const results = document.getElementById('backend-results');
+      results.innerHTML = '<div class="result info">Testing CORS configuration...</div>';
+      
+      try {
+        const response = await fetch('/api/health', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+        
+        const corsHeaders = {
+          'Access-Control-Allow-Origin': response.headers.get('Access-Control-Allow-Origin'),
+          'Access-Control-Allow-Methods': response.headers.get('Access-Control-Allow-Methods'),
+          'Access-Control-Allow-Headers': response.headers.get('Access-Control-Allow-Headers')
+        };
+        
+        results.innerHTML = `<div class="result success">✅ CORS Test: ${JSON.stringify(corsHeaders, null, 2)}</div>`;
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ CORS Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Test auth endpoints
+    async function testAuthEndpoints() {
+      const results = document.getElementById('api-results');
+      results.innerHTML = '<div class="result info">Testing auth endpoints...</div>';
+      
+      try {
+        // Test registration endpoint
+        const registerResponse = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: 'Test User',
+            email: 'test@example.com',
+            password: 'password123',
+            user_type: 'resident'
+          })
+        });
+        
+        const registerData = await registerResponse.json();
+        results.innerHTML = `<div class="result success">✅ Auth Endpoints Test: ${JSON.stringify(registerData, null, 2)}</div>`;
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ Auth Endpoints Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Test alarm endpoints
+    async function testAlarmEndpoints() {
+      const results = document.getElementById('api-results');
+      results.innerHTML = '<div class="result info">Testing alarm endpoints...</div>';
+      
+      try {
+        const response = await fetch('/api/alarms/history', {
+          headers: { 'Authorization': 'Bearer test-token' }
+        });
+        
+        const data = await response.json();
+        results.innerHTML = `<div class="result success">✅ Alarm Endpoints Test: ${JSON.stringify(data, null, 2)}</div>`;
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ Alarm Endpoints Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Test socket connection
+    function testSocketConnection() {
+      const results = document.getElementById('socket-results');
+      results.innerHTML = '<div class="result info">Testing socket connection...</div>';
+      
+      try {
+        const socket = io();
+        
+        socket.on('connect', () => {
+          results.innerHTML = `<div class="result success">✅ Socket Connected: ${socket.id}</div>`;
+        });
+        
+        socket.on('connect_error', (error) => {
+          results.innerHTML = `<div class="result error">❌ Socket Connection Failed: ${error.message}</div>`;
+        });
+        
+        setTimeout(() => {
+          if (!socket.connected) {
+            results.innerHTML = `<div class="result error">❌ Socket Connection Timeout</div>`;
+          }
+        }, 5000);
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ Socket Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Test socket events
+    function testSocketEvents() {
+      const results = document.getElementById('socket-results');
+      results.innerHTML = '<div class="result info">Testing socket events...</div>';
+      
+      try {
+        const socket = io();
+        
+        socket.on('connect', () => {
+          // Test emitting a chat message
+          socket.emit('chat_message', {
+            sender: 'Test User',
+            content: 'Test message',
+            timestamp: new Date()
+          });
+          
+          results.innerHTML = `<div class="result success">✅ Socket Events Test: Message emitted successfully</div>`;
+        });
+        
+        socket.on('connect_error', (error) => {
+          results.innerHTML = `<div class="result error">❌ Socket Events Test Failed: ${error.message}</div>`;
+        });
+      } catch (error) {
+        results.innerHTML = `<div class="result error">❌ Socket Events Test Failed: ${error.message}</div>`;
+      }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      detectUrls();
+    });
+  </script>
+</body>
+</html> 

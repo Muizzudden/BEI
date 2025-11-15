@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+}
+.bg-image {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #b3e5fc url('estate-bg.jpg.jpg') center/cover no-repeat;
+  z-index: 0;
+}
+.bg-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(16, 24, 42, 0.55);
+  z-index: 1;
+}
+.landing-content {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100vw;
+  height: 100vh;
+}
+.welcome-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(90deg, #fff 0%, #b3e5fc 60%, #1976d2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  filter: drop-shadow(0 2px 16px #1976d2);
+  opacity: 0;
+  animation: fadeInBounce 1.5s 0.2s forwards cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes fadeInBounce {
+  0% { opacity: 0; transform: translateY(-10%) scale(0.95); }
+  60% { opacity: 1; transform: translateY(-4%) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.proceed-btn {
+  display: inline-block;
+  padding: 1rem 2.2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(90deg, #1976d2 60%, #00bcd4 100%);
+  border: none;
+  border-radius: 32px;
+  box-shadow: 0 4px 24px 0 #1976d280;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: background 0.2s, color 0.2s, transform 0.18s;
+  opacity: 0;
+  animation: fadeInBtn 1.2s 1s forwards;
+}
+.proceed-btn:hover {
+  background: linear-gradient(90deg, #00bcd4 0%, #1976d2 100%);
+  color: #b3e5fc;
+  transform: scale(1.06);
+}
+@keyframes fadeInBtn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.logo-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  z-index: 3;
+  padding: 1.2rem 0 0 1.2rem;
+  background: none;
+}
+.logo-container img {
+  max-width: 150px;
+  max-height: 60px;
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 2px 12px #2226);
+  background: none;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+}
+@media (max-width: 700px) {
+  .logo-container {
+    padding: 0.5rem 0 0 0.5rem;
+  }
+  .logo-container img {
+    max-width: 90px;
+    max-height: 36px;
+    padding: 0.3rem 0.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+  .proceed-btn {
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+  }
+}
+.motto {
+  margin-top: -1.2rem;
+  margin-bottom: 2.2rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 1.2px;
+  color: #b3e5fc;
+  text-shadow: 0 3px 18px #0d47a1, 0 1px 8px #1976d2cc;
+  opacity: 0;
+  animation: fadeInMotto 2.2s 2.2s forwards cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes fadeInMotto {
+  0% { opacity: 0; transform: translateY(-10%) scale(0.95); }
+  60% { opacity: 1; transform: translateY(-4%) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+  .motto {
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+} 

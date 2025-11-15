@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Dashboard - BEI Digital Safety</title>
+  <link rel="stylesheet" href="resident.css?v=2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-bg"></div>
+  <div class="dashboard-container">
+    <!-- Navigation Header -->
+    <nav class="nav-header">
+      <div class="nav-left">
+        <h2>Resident Dashboard</h2>
+        <span id="user-info">Welcome, <span id="user-name">John Resident</span></span>
+      </div>
+      <div class="nav-right">
+        <a href="plaza.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Plaza</a>
+        <a href="security.html" class="nav-link"><i class="fas fa-shield-alt"></i> Security</a>
+        <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </nav>
+
+    <!-- Emergency Buttons -->
+    <div class="emergency-section">
+      <button class="emergency-btn fire" onclick="raiseAlarm('fire')">
+        <i class="fas fa-fire"></i> Fire Emergency
+      </button>
+      <button class="emergency-btn theft" onclick="raiseAlarm('theft')">
+        <i class="fas fa-user-secret"></i> Theft Alert
+      </button>
+      <button class="emergency-btn medical" onclick="raiseAlarm('medical')">
+        <i class="fas fa-heartbeat"></i> Medical Emergency
+      </button>
+    </div>
+
+    <!-- Alerts Section -->
+    <div class="alerts-section">
+      <h3><i class="fas fa-bell"></i> Recent Alerts</h3>
+      <ul id="alert-list" class="alert-list">
+        <li>No recent alerts</li>
+      </ul>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat-section">
+      <h3><i class="fas fa-comments"></i> Neighbor Chat</h3>
+      <div class="chat-info">
+        <span id="house-display">House: <span id="user-house">A01</span></span>
+      </div>
+      <div class="chat-box" id="chat-box">
+        <div class="message system">Welcome to the neighborhood chat!</div>
+      </div>
+      <input type="text" class="chat-input" id="chat-input" placeholder="Type your message...">
+      <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- Plaza Access -->
+    <div class="plaza-section">
+      <h3><i class="fas fa-store"></i> Plaza Services</h3>
+      <button class="plaza-btn" onclick="window.location.href='plaza.html'">
+        <i class="fas fa-shopping-cart"></i> Order Food & Services
+      </button>
+    </div>
+
+    <!-- Security Messages -->
+    <div class="security-section">
+      <h3><i class="fas fa-shield-alt"></i> Security Updates</h3>
+      <ul id="security-list" class="security-list">
+        <li>All systems operational</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    // Disable authentication check for viewing
+    console.log('Resident Dashboard loaded - Authentication bypassed for viewing');
+    
+    // Mock functions to prevent errors
+    function raiseAlarm(type) {
+      alert(`${type} alarm would be raised (backend not connected)`);
+    }
+    
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (message) {
+        alert(`Message would be sent: ${message} (backend not connected)`);
+        input.value = '';
+      }
+    }
+    
+    // Handle Enter key in chat
+    document.addEventListener('DOMContentLoaded', function() {
+      const chatInput = document.getElementById('chat-input');
+      const logoutBtn = document.getElementById('logout-btn');
+      
+      chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+      
+      logoutBtn.addEventListener('click', function() {
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Dashboard - BEI Digital Safety</title>
+  <link rel="stylesheet" href="security.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-bg"></div>
+  <div class="dashboard-container">
+    <!-- Navigation Header -->
+    <nav class="nav-header">
+      <div class="nav-left">
+        <h2>Security Dashboard</h2>
+        <span id="user-info">Welcome, <span id="user-name">Security Admin</span></span>
+      </div>
+      <div class="nav-right">
+        <a href="resident.html" class="nav-link"><i class="fas fa-home"></i> Resident</a>
+        <a href="plaza.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Plaza</a>
+        <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </nav>
+
+    <!-- Alerts Section -->
+    <div class="alerts-section">
+      <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts</h3>
+      <ul id="alert-list" class="alert-list">
+        <li>No active alerts</li>
+      </ul>
+    </div>
+
+    <!-- Security Messages -->
+    <div class="security-messages">
+      <h3><i class="fas fa-bullhorn"></i> Send Security Message</h3>
+      <select id="block-select" class="block-select">
+        <option value="all">All Blocks</option>
+        <option value="A">Block A</option>
+        <option value="B">Block B</option>
+        <option value="C">Block C</option>
+      </select>
+      <input type="text" id="message-input" class="message-input" placeholder="Type your security message...">
+      <button class="send-btn" onclick="sendSecurityMessage()">Send Message</button>
+    </div>
+
+    <!-- Emergency Broadcast -->
+    <div class="emergency-section">
+      <h3><i class="fas fa-exclamation-circle"></i> Emergency Broadcast</h3>
+      <input type="text" id="broadcast-input" class="broadcast-input" placeholder="Emergency message...">
+      <button class="emergency-btn" onclick="broadcastEmergency()">Broadcast Emergency</button>
+    </div>
+
+    <!-- User Management -->
+    <div class="users-section">
+      <h3><i class="fas fa-users"></i> User Management</h3>
+      <ul id="users-list" class="users-list">
+        <li>Resident A01 - John Doe <button class="btn-edit" onclick="editUser('A01')">Edit</button> <button class="btn-remove" onclick="removeUser('A01')">Remove</button></li>
+        <li>Resident B12 - Jane Smith <button class="btn-edit" onclick="editUser('B12')">Edit</button> <button class="btn-remove" onclick="removeUser('B12')">Remove</button></li>
+        <li>Plaza Shop - Food Store <button class="btn-edit" onclick="editUser('plaza1')">Edit</button> <button class="btn-remove" onclick="removeUser('plaza1')">Remove</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    // Disable authentication check for viewing
+    console.log('Security Dashboard loaded - Authentication bypassed for viewing');
+    
+    // Mock functions to prevent errors
+    function sendSecurityMessage() {
+      const input = document.getElementById('message-input');
+      const blockSelect = document.getElementById('block-select');
+      const message = input.value.trim();
+      const selectedBlock = blockSelect.value;
+      
+      if (message) {
+        alert(`Security message would be sent to ${selectedBlock === 'all' ? 'all blocks' : `Block ${selectedBlock}`}: ${message} (backend not connected)`);
+        input.value = '';
+      }
+    }
+    
+    function broadcastEmergency() {
+      const input = document.getElementById('broadcast-input');
+      const message = input.value.trim();
+      
+      if (message) {
+        alert(`Emergency message would be broadcasted: ${message} (backend not connected)`);
+        input.value = '';
+      }
+    }
+    
+    function editUser(userId) {
+      alert(`Editing user ${userId} (backend not connected)`);
+    }
+    
+    function removeUser(userId) {
+      if (confirm(`Are you sure you want to remove user ${userId}?`)) {
+        alert(`User ${userId} would be removed (backend not connected)`);
+      }
+    }
+    
+    // Handle Enter key in inputs
+    document.addEventListener('DOMContentLoaded', function() {
+      const messageInput = document.getElementById('message-input');
+      const broadcastInput = document.getElementById('broadcast-input');
+      const logoutBtn = document.getElementById('logout-btn');
+      
+      messageInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendSecurityMessage();
+        }
+      });
+      
+      broadcastInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          broadcastEmergency();
+        }
+      });
+      
+      logoutBtn.addEventListener('click', function() {
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html> 
